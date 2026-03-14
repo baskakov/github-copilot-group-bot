@@ -1,0 +1,21 @@
+/tmp
+/out-tsc
+
+/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/.pnp
+.pnp.js
+
+.vscode/*
+
+# Environment variables (contains secrets — never commit this)
+.env
+
+# Build output
+/dist
+
+# macOS metadata
+.DS_Store
+
