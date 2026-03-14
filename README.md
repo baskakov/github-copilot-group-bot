@@ -149,6 +149,29 @@ Message the bot directly — it will only respond if your user ID is in `ALLOWED
 
 ---
 
+## CI/CD
+
+Every push to `master` triggers a GitHub Actions workflow that:
+1. Builds the Docker image using the multi-stage `Dockerfile`
+2. Pushes it to **GitHub Container Registry (GHCR)** with two tags:
+   - `latest` — always points to the most recent build
+   - `sha-<commit>` — immutable tag for the exact commit
+
+The image is available at:
+```
+ghcr.io/baskakov/github-copilot-group-bot:latest
+```
+
+Pull and run directly from GHCR:
+```bash
+docker pull ghcr.io/baskakov/github-copilot-group-bot:latest
+docker run --env-file .env ghcr.io/baskakov/github-copilot-group-bot:latest
+```
+
+No extra secrets need to be configured — the workflow uses the built-in `GITHUB_TOKEN`.
+
+---
+
 ## Project Structure
 
 ```
